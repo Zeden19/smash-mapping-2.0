@@ -17,27 +17,26 @@
     radius,
     selectedPlayer,
     startDate,
-    state,
+    usState,
     tooManyRequestsError,
     useCurrentLocationSearch
   } from "../../stores.js";
-  import {games} from "$lib/vars.js";
+  import {games} from "#lib/vars.js";
 
-  let minDate = new Date();
-  minDate.setDate(minDate.getDate() - 14);
-  minDate = minDate.toISOString().split("T")[0];
+  const twoWeeksAgo = new Date();
+  twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
+  const minDate = twoWeeksAgo.toISOString().split("T")[0];
   $endDate = new Date($endDate).toISOString().split("T")[0];
 
-  export let map;
-  export let form;
+  let {map = $bindable(), form = $bindable()} = $props();
 
-  let screenSize;
+  let screenSize = $state();
   let innerCircle;
   let outerCircle;
-  let pos;
-  let browserFailure = false;
+  let pos = $state();
+  let browserFailure = $state(false);
 
-  let formRoute = "?/countrySearch"
+  let formRoute = $derived($useCurrentLocationSearch ? "?/locationSearch" : "?/countrySearch")
 
   function validationChecks() {
 
@@ -61,7 +60,7 @@
       return false;
     }
 
-    if ($state === "Choose State" && $country === "US" && !$useCurrentLocationSearch) {
+    if ($usState === "Choose State" && $country === "US" && !$useCurrentLocationSearch) {
       alert("Please select a state.");
       return false;
     }
@@ -151,8 +150,6 @@
   onMount(() => {
     $useCurrentLocationSearch ? drawCircles() : removeCircles()
   })
-
-  $: formRoute = $useCurrentLocationSearch ? "?/locationSearch" : "?/countrySearch"
 </script>
 
 <svelte:window bind:innerWidth={screenSize}/>
@@ -166,7 +163,7 @@
         browserFailure = false;
 
         if (form?.error) {
-            form.error = undefined
+            form = {...form, error: undefined}
         }
         $loading = true;
         $selectedPlayer = "";
@@ -200,8 +197,10 @@
                    --sms-remove-btn-hover-color="red" placeholder="Select Game(s)"
                    --sms-border="2px solid black" --sms-options-border="1px solid black"
                    --sms-font-size="12px" --sms-selected-li-padding="2px"
-                   bind:selected={$game} options={games} let:option name="game">
-        <GamesSlot {option}/>
+                   bind:selected={$game} options={games} name="game">
+        {#snippet children({option})}
+          <GamesSlot {option}/>
+        {/snippet}
       </MultiSelect>
     </div>
 
@@ -241,7 +240,7 @@
     {#if !$useCurrentLocationSearch && $country === 'US'}
       <div class="filter-item">
         <label for="state">State:</label>
-        <select class="input" id="state" name="state" disabled="{$useCurrentLocationSearch}" bind:value={$state}>
+        <select class="input" id="state" name="state" disabled="{$useCurrentLocationSearch}" bind:value={$usState}>
           <option selected disabled>Choose State</option>
           <option value="AL">Alabama</option>
           <option value="AK">Alaska</option>
@@ -305,7 +304,7 @@
       <!-- reverse value of  useCurrentLocationSearch because on:input gets run b4 variable changes -->
       <input id="useCurrentLocation" name="useCurrentLocation" class="current-location-checkbox input" type="checkbox"
              bind:checked={$useCurrentLocationSearch}
-             on:input={() => !$useCurrentLocationSearch ? drawCircles() : removeCircles()}/>
+             oninput={() => !$useCurrentLocationSearch ? drawCircles() : removeCircles()}/>
 
     </div>
 
@@ -313,7 +312,7 @@
     {#if $useCurrentLocationSearch}
       <div class="filter-item">
         <label for="radius">Radius: </label>
-        <select class="input" id="radius" name="radius" on:input={() => drawCircles()} bind:value={$radius}>x
+        <select class="input" id="radius" name="radius" oninput={() => drawCircles()} bind:value={$radius}>x
           <option selected value="25">25 miles</option>
           <option value="50">50 miles</option>
           <option value="100">100 miles</option>

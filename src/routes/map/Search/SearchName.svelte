@@ -3,13 +3,13 @@
   import {enhance} from "$app/forms";
   import {errorMessage, loading, noData, tooManyRequestsError} from "../../stores.js"
 
-  export let form;
+  let {form = $bindable()} = $props();
 
-  let formElement;
+  let formElement = $state();
   let timer;
 
-  let search;
-  let searchResults;
+  let search = $state();
+  let searchResults = $state();
 
   const debounce = (key) => {
     clearTimeout(timer);
@@ -29,7 +29,7 @@
 
 <aside in:blur={{duration: 300}}>
   <div class="search">
-    <form class="search-player-form" on:submit={() => clearTimeout(timer)} action="?/nameSearch" method="post"
+    <form class="search-player-form" onsubmit={() => clearTimeout(timer)} action="?/nameSearch" method="post"
           bind:this={formElement} use:enhance={async ({}) => {
             $loading = true;
             return async ({update, result : {data}}) => {
@@ -39,7 +39,7 @@
                 else searchResults = undefined;
             };
         }}>
-      <input bind:value={search} on:keyup={({key}) => debounce(key)}
+      <input bind:value={search} onkeyup={({key}) => debounce(key)}
              type="text"
              placeholder="Search by Tournament name"
              name="tournamentName"/>
@@ -66,6 +66,7 @@
 <style>
   aside {
     overflow: scroll;
+    scrollbar-width: none;
     height: 60%;
     font-family: "Kanit", serif;
     padding: 5px 0 5px 5px;

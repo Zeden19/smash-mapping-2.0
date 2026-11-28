@@ -2,7 +2,7 @@
     <title>Smash Mapping: About</title>
 </svelte:head>
 
-<body>
+<div class="page about">
 
 <h2>About</h2>
 
@@ -25,7 +25,7 @@
     about advertising tournaments, people can just use Smash Mapping and find it themselves. Easy! <br><br>
 </p>
 
-</body>
+</div>
 
 
 <style>
@@ -74,7 +74,7 @@
         width: 65%;
     }
 
-    body {
+    :global(body:has(.page.about)) {
         background-color: #26282B;
         height: 100vh;
     }

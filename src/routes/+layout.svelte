@@ -1,26 +1,31 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300&display=swap" rel="stylesheet">
 <script>
     import '../app.css'
-    import {page} from "$app/stores";
-    import {dev} from '$app/environment';
+    import {page} from "$app/state";
+    import {dev} from '$app/env';
     import {inject} from '@vercel/analytics';
+
+    let {children} = $props();
 
     inject({mode: dev ? 'development' : 'production'});
 </script>
 
+<svelte:head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300&display=swap" rel="stylesheet">
+</svelte:head>
+
 <nav id="nav">
     <h2>Smash Mapping <img class="title-marker" src="markers/red-marker.png" alt="red-marker"></h2>
     <ul id="navigation">
-        <li class:selected="{$page.url.pathname === '/'}"><a href="/">Home</a></li>
-        <li class:selected="{$page.url.pathname === '/about'}"><a href="/about">About</a></li>
-        <li class:selected="{$page.url.pathname === '/contact'}"><a href="/contact">Contact</a></li>
+        <li class:selected="{page.url.pathname === '/'}"><a href="/">Home</a></li>
+        <li class:selected="{page.url.pathname === '/about'}"><a href="/about">About</a></li>
+        <li class:selected="{page.url.pathname === '/contact'}"><a href="/contact">Contact</a></li>
     </ul>
 </nav>
 
-<slot/>
+{@render children()}
 
 <style>
     nav {

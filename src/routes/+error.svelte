@@ -1,18 +1,18 @@
 <script>
-    import {page} from '$app/stores';
+    import {page} from '$app/state';
 </script>
 
-<body>
+<div class="page error">
 <h1>Congrats! You found a secret feature!</h1>
 <h2>Just kidding! Something REALLY went wrong in my website. Sorry!</h2>
-<h3>{$page.status} {$page.error.message}</h3>
+<h3>{page.status} {page.error.message}</h3>
 <br>
 <p>If you can, please join my Discord server using the link below and report this bug</p>
 <a target="_blank" href="https://discord.gg/3a9TryUejD">Discord</a>
 
 <br>
 <img src="sadReimu.png" alt="Sad Reimu from Osana Reimu">
-</body>
+</div>
 
 
 <style>
@@ -20,7 +20,7 @@
         background: #26282B;
     }
 
-    body {
+    :global(body:has(.page.error)) {
         text-align: center;
     }
 

@@ -8,8 +8,7 @@
   const {Loader} = GMaps;
   const {MarkerClusterer} = MC;
 
-  export let data;
-  export let map;
+  let {data, map = $bindable()} = $props();
   let markers = [];
   let marker;
   let markerPositions = [];
@@ -23,6 +22,7 @@
     {label: "Rise 'N Grind 2023", marker: "rng-marker.png"}]
 
   // the loader
+  // svelte-ignore state_referenced_locally
   const loader = new Loader({
     apiKey: data.GOOGLE_MAPS_API_KEY,
     version: "weekly",

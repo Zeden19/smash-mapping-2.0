@@ -1,13 +1,13 @@
 <script>
   import {slide} from "svelte/transition";
-  let guideOpen = false;
-  let legendOpen = false;
-  let TOopen = false;
+  let guideOpen = $state(false);
+  let legendOpen = $state(false);
+  let TOopen = $state(false);
 
 </script>
 
 <div transition:slide>
-  <button tabindex="0" on:click={() => guideOpen = !guideOpen} class="title">
+  <button tabindex="0" onclick={() => guideOpen = !guideOpen} class="title">
     <span class:guideOpen class="arrow-right"></span>
     Guide
   </button>
@@ -29,7 +29,7 @@
     </p>
   {/if}
 
-  <button tabindex="0" on:click={() => legendOpen = !legendOpen} class="title">
+  <button tabindex="0" onclick={() => legendOpen = !legendOpen} class="title">
     <span class:legendOpen class="arrow-right"></span>
     Legend
   </button>
@@ -73,7 +73,7 @@
     </aside>
   {/if}
 
-  <button tabindex="0" on:click={() => TOopen = !TOopen} class="title">
+  <button tabindex="0" onclick={() => TOopen = !TOopen} class="title">
     <span class:TOopen class="arrow-right"></span>
     TO Information
   </button>

@@ -1,5 +1,5 @@
-import {GOOGLE_MAPS_API_KEY, SMASH_GG_API_KEY} from "$env/static/private";
-import {games, SEARCH_BY_COUNTRY, SEARCH_BY_GAMER_TAG, SEARCH_BY_LOCATION, SEARCH_BY_NAME} from "$lib/vars.js";
+import {GOOGLE_MAPS_API_KEY, SMASH_GG_API_KEY} from "$app/env/private";
+import {games, SEARCH_BY_COUNTRY, SEARCH_BY_GAMER_TAG, SEARCH_BY_LOCATION, SEARCH_BY_NAME} from "#lib/vars.js";
 import {GraphQLClient} from "graphql-request";
 import {fail} from "@sveltejs/kit";
 

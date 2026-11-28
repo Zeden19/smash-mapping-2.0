@@ -11,11 +11,11 @@
     tooManyRequestsError
   } from "../../stores.js"
 
-  export let form;
+  let {form = $bindable()} = $props();
 
-  let showResults = false;
+  let showResults = $state(false);
   let screenSize;
-  let inputElement;
+  let inputElement = $state();
   let timer;
 
   const debounce = (key) => {
@@ -38,7 +38,7 @@
 <aside in:blur={{duration: 300}}>
 
   <div class="search">
-    <form class="search-player-form" on:submit={() => clearTimeout(timer)} action="?/findPlayers" method="post"
+    <form class="search-player-form" onsubmit={() => clearTimeout(timer)} action="?/findPlayers" method="post"
           bind:this={inputElement} use:enhance={async ({}) => {
             $loading = true;
             if ($selectedPlayer) $selectedPlayer.index = null;
@@ -49,7 +49,7 @@
                 showResults = true;
             };
         }}>
-      <input bind:value={$search} on:focus={() => showResults=true} on:keyup={({key}) => debounce(key)}
+      <input bind:value={$search} onfocus={() => showResults=true} onkeyup={({key}) => debounce(key)}
              type="text"
              placeholder="Search by Player tag"
              name="playerTagSearched"/>
@@ -61,8 +61,8 @@
         <p>Searching...</p>
       {:else if $playerSearchResults && $playerSearchResults.length > 0}
         {#each $playerSearchResults as player, index}
-          <button on:click={() => {
-            form.data = player.tournaments;
+          <button onclick={() => {
+            form = {...form, data: player.tournaments};
             player.tournaments.length === 0 ? $noData = true : $noData = false;
             $selectedPlayer = {player, index};}} class={`player ${$selectedPlayer?.index === index ? "selected" : ''}`}>
 
@@ -70,7 +70,7 @@
               <img alt="player attending tournament" src="/checkmark.png" class="icons">
             {/if}
             {#if player.prefix}
-              <p class="prefix">{player.prefix}
+              <p class="prefix">{player.prefix}</p>
             {/if}
 
             {player.gamerTag}
@@ -130,6 +130,7 @@
 
   aside {
     overflow: scroll;
+    scrollbar-width: none;
     height: 60%;
     font-family: "Kanit", serif;
     padding: 5px 0 5px 5px;

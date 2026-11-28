@@ -1,13 +1,12 @@
-<script lang>
-  export let option;
-  export let height =  `12px`;
+<script>
+  let {option, height = `12px`} = $props();
 
-  let hidden = false
+  let hidden = $state(false)
 
 </script>
 
 <span>
-  <img src={option.src} {height} alt={option.label} {hidden} on:error={() => (hidden = true)} />
+  <img src={option.src} {height} alt={option.label} {hidden} onerror={() => (hidden = true)} />
   {option.label}
 </span>
 

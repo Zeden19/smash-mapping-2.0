@@ -5,8 +5,7 @@
   import {circles, showSearchPlayer, showSearchTournament, useCurrentLocationSearch, showSearchName} from "../../stores.js";
   import SearchName from "./SearchName.svelte";
 
-  export let map;
-  export let form;
+  let {map = $bindable(), form = $bindable()} = $props();
 
   function removeCircles() {
     for (const i in $circles) {
@@ -18,7 +17,7 @@
 
 <div transition:slide class="search-area">
   <div class="tab-bar">
-    <button class={`tab ${$showSearchTournament ? 'selected' : ''}`} on:click={() => {
+    <button class={`tab ${$showSearchTournament ? 'selected' : ''}`} onclick={() => {
       showSearchName.set(false);
       showSearchTournament.set(true);
       showSearchPlayer.set(false);
@@ -26,13 +25,13 @@
       removeCircles();
     }}>Tournaments
     </button>
-    <button class={`tab ${$showSearchPlayer ? 'selected' : ''}`} on:click={() => {
+    <button class={`tab ${$showSearchPlayer ? 'selected' : ''}`} onclick={() => {
       showSearchName.set(false);
       showSearchTournament.set(false);
       showSearchPlayer.set(true);
     }}>Players
     </button>
-    <button class={`tab ${$showSearchName ? 'selected' : ''}`} on:click={() => {
+    <button class={`tab ${$showSearchName ? 'selected' : ''}`} onclick={() => {
       showSearchName.set(true);
       showSearchTournament.set(false);
       showSearchPlayer.set(false);

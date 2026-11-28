@@ -5,8 +5,8 @@ export const startDate = writable(new Date().toISOString().split("T")[0]);
 export const endDate = writable(new Date().setDate(new Date().getDate() + 7));
 export const country = writable()
 export const minAttendees = writable(0)
-export const state = writable();
-export const game = writable();
+export const usState = writable();
+export const game = writable([]);
 
 // Result/Error Messages
 export const loading = writable(false);

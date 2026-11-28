@@ -6,19 +6,18 @@
   import {onMount, onDestroy} from "svelte";
   import {loading, mapResult} from "./stores.js"
 
-  export let data;
-  export let form;
-  let addMarkers;
+  let {data, form = $bindable()} = $props();
+  let mapComponent;
 
-  let sidebarClosed = false;
-  let showFilters = true;
-  let showTournaments = false;
-  let showHelp = false;
+  let sidebarClosed = $state(false);
+  let showFilters = $state(true);
+  let showTournaments = $state(false);
+  let showHelp = $state(false);
 
-  let sidebarTitle = "Filters:";
-  let map;
+  let sidebarTitle = $state("Filters:");
+  let map = $state();
 
-  let showBookmarksDialog;
+  let showBookmarksDialog = $state();
 
   function showSidebar(title) {
     sidebarClosed = false;
@@ -42,12 +41,12 @@
     $loading = false;
   })
 
-  $: {
+  $effect(() => {
     if (form?.data) {
-      addMarkers(form.data);
+      mapComponent.addMarkers(form.data);
       $mapResult = form.data;
     }
-  }
+  });
 </script>
 <svelte:head>
   <title>Smash Mapping: Map</title>
@@ -73,23 +72,23 @@
   <meta name="twitter:image" content="https://i.ibb.co/d2LVJrr/example.png">
 </svelte:head>
 
-<body>
+<div class="page home">
 
 <div class="map">
   <dialog bind:this={showBookmarksDialog}>
     <h3>Make sure to bookmark this page and use Smash Mapping whenever you want to find tournaments!</h3>
 
-    <button on:click={() => showBookmarksDialog.close()}>Close</button>
+    <button onclick={() => showBookmarksDialog.close()}>Close</button>
   </dialog>
 
   <div class="sidebar-buttons">
-    <button tabindex="0" class:sidebarSelected="{showFilters}" on:click={() => showSidebar("Filters:")}>
+    <button tabindex="0" class:sidebarSelected="{showFilters}" onclick={() => showSidebar("Filters:")}>
       <img src="sidebar-icons/filter.png" style="width: 40px; height: 45px" alt="filter"></button>
 
-    <button tabindex="0" class:sidebarSelected="{showTournaments}" on:click={() => showSidebar("Tournaments:")}>
+    <button tabindex="0" class:sidebarSelected="{showTournaments}" onclick={() => showSidebar("Tournaments:")}>
       <img src="sidebar-icons/tournaments.png" style="width: 40px; height: 45px" alt="tournaments"></button>
 
-    <button class:sidebarSelected="{showHelp}" on:click={() =>  showSidebar("Help:")}>
+    <button class:sidebarSelected="{showHelp}" onclick={() =>  showSidebar("Help:")}>
       <img src="sidebar-icons/questionmark.png" style="width: 40px; height: 40px" alt="question mark">
     </button>
   </div>
@@ -100,7 +99,7 @@
       <p style="margin-left: auto">{sidebarTitle}</p>
 
       <button class:sidebarClosed class="tournaments-sidebar-close-button"
-              on:click={() => sidebarClosed = !sidebarClosed }
+              onclick={() => sidebarClosed = !sidebarClosed}
               style="cursor: pointer">>
       </button>
     </div>
@@ -118,14 +117,14 @@
     {/if}
   </div>
 
-  <Map bind:map bind:data bind:addMarkers={addMarkers}/>
+  <Map bind:this={mapComponent} bind:map {data}/>
 </div>
 
 <footer style="height: 30px; display:block;">
   <p style="text-align: center; color: white">Created by: <a
     href="https://twitter.com/ZedenZeder">Sleepy</a></p>
 </footer>
-</body>
+</div>
 
 <style>
   * {
@@ -170,7 +169,7 @@
     background: #1c1c1c;
   }
 
-  body {
+  :global(body:has(.page.home)) {
     margin: 0;
     padding: 0;
     overflow: hidden;

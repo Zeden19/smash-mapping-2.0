@@ -1,4 +1,4 @@
-<script xmlns="http://www.w3.org/1999/html">
+<script>
     import TwitterFollow from "./TwitterFollow.svelte";
     import MailTo from "./MailTo.svelte";
     import Discord from "./Discord.svelte";
@@ -7,7 +7,7 @@
     <title>Smash Mapping: Contact</title>
 </svelte:head>
 
-<body>
+<div class="page contact">
 <h2 class="border-gradient border">Contact</h2>
 
 
@@ -33,10 +33,10 @@
     </div>
 </div>
 
-</body>
+</div>
 
 <style>
-    body {
+    :global(body:has(.page.contact)) {
         background-color: #26282B;
         height: 100vh;
     }

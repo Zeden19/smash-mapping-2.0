@@ -2,8 +2,8 @@
   import {slide} from "svelte/transition";
   import {mapResult} from "../stores.js";
 
-  export let map;
-  let search = "";
+  let {map} = $props();
+  let search = $state("");
 
   function setMapCentre(lat, lng) {
     map.panTo({lat: lat, lng: lng});
@@ -22,8 +22,8 @@
       || tournament.venueAddress.toLowerCase().includes(search.trimStart().toLowerCase()))
       as tournament}
       <!--Tournament card-->
-      <button transition:slide tabindex="0" on:keydown={() => setMapCentre(tournament.lat, tournament.lng)}
-              on:click={() => setMapCentre(tournament.lat, tournament.lng)} class="tournament">
+      <button transition:slide tabindex="0" onkeydown={() => setMapCentre(tournament.lat, tournament.lng)}
+              onclick={() => setMapCentre(tournament.lat, tournament.lng)} class="tournament">
         <a tabindex="-1" href={tournament.url} target="_blank">{tournament.name}</a>
 
         <span class="address">
